@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Loan Default</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%) !important;
+            padding: 20px 0 !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 24px !important;
+            color: #667eea !important;
+        }
+        .navbar-nav .nav-link {
+            font-size: 16px !important;
+            margin: 0 15px !important;
+            padding: 10px 15px !important;
+            transition: all 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            background-color: #667eea;
+            border-radius: 8px;
+            color: white !important;
+        }
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin: 20px auto;
+        }
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-size: 18px;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+    </style>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">🏦 Loan Predictor</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/predict">🔮 Predict</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/history">📜 History</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="form-container">
+                    <h1 class="text-center mb-4">📊 Loan Default Prediction Form</h1>
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="user_id" class="form-label">👤 User ID/Name</label>
+                            <input type="text" class="form-control" id="user_id" name="user_id" required placeholder="Enter your ID or name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="age" class="form-label">🎂 Age</label>
+                            <input type="number" class="form-control" id="age" name="age" min="18" max="100" required placeholder="18-100">
+                        </div>
+                        <div class="mb-3">
+                            <label for="income" class="form-label">💰 Income</label>
+                            <input type="number" class="form-control" id="income" name="income" required placeholder="Annual income">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loan_amount" class="form-label">🏠 Loan Amount</label>
+                            <input type="number" class="form-control" id="loan_amount" name="loan_amount" required placeholder="Loan amount requested">
+                        </div>
+                        <div class="mb-3">
+                            <label for="credit_score" class="form-label">📈 Credit Score</label>
+                            <input type="number" class="form-control" id="credit_score" name="credit_score" min="300" max="900" required placeholder="300-900">
+                        </div>
+                        <div class="mb-3">
+                            <label for="months_employed" class="form-label">⏰ Months Employed</label>
+                            <input type="number" class="form-control" id="months_employed" name="months_employed" required placeholder="Months of employment">
+                        </div>
+                        <div class="mb-3">
+                            <label for="num_credit_lines" class="form-label">💳 Number of Credit Lines</label>
+                            <input type="number" class="form-control" id="num_credit_lines" name="num_credit_lines" required placeholder="Number of credit lines">
+                        </div>
+                        <div class="mb-3">
+                            <label for="interest_rate" class="form-label">📊 Interest Rate (%)</label>
+                            <input type="number" step="0.01" class="form-control" id="interest_rate" name="interest_rate" required placeholder="Interest rate in %">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loan_term" class="form-label">📅 Loan Term (months)</label>
+                            <input type="number" class="form-control" id="loan_term" name="loan_term" required placeholder="Loan term in months">
+                        </div>
+                        <div class="mb-3">
+                            <label for="dti_ratio" class="form-label">📉 DTI Ratio (Dept-to-Income)</label>
+                            <input type="number" step="0.01" min="0" max="1" class="form-control" id="dti_ratio" name="dti_ratio" required placeholder="0.0 - 1.0">
+                        </div>
+                        <div class="mb-3">
+                            <label for="education" class="form-label">🎓 Education</label>
+                            <select class="form-control" id="education" name="education" required>
+                                <option value="">Select Education</option>
+                                <option value="Bachelor's">Bachelor's</option>
+                                <option value="Master's">Master's</option>
+                                <option value="High School">High School</option>
+                                <option value="PhD">PhD</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employment_type" class="form-label">💼 Employment Type</label>
+                            <select class="form-control" id="employment_type" name="employment_type" required>
+                                <option value="">Select Employment Type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Self-employed">Self-employed</option>
+                                <option value="Unemployed">Unemployed</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="marital_status" class="form-label">💍 Marital Status</label>
+                            <select class="form-control" id="marital_status" name="marital_status" required>
+                                <option value="">Select Marital Status</option>
+                                <option value="Married">Married</option>
+                                <option value="Unmarried">Unmarried</option>
+                                <option value="Single">Single</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="has_mortgage" class="form-label">🏡 Has Mortgage</label>
+                            <select class="form-control" id="has_mortgage" name="has_mortgage" required>
+                                <option value="">Select</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="has_dependents" class="form-label">👨‍👩‍👧‍👦 Has Dependents</label>
+                            <select class="form-control" id="has_dependents" name="has_dependents" required>
+                                <option value="">Select</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loan_purpose" class="form-label">🎯 Loan Purpose</label>
+                            <select class="form-control" id="loan_purpose" name="loan_purpose" required>
+                                <option value="">Select Loan Purpose</option>
+                                <option value="Other">Other</option>
+                                <option value="Auto">Auto</option>
+                                <option value="Business">Business</option>
+                                <option value="Home">Home</option>
+                                <option value="Education">Education</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="has_co_signer" class="form-label">🤝 Has Co-Signer</label>
+                            <select class="form-control" id="has_co_signer" name="has_co_signer" required>
+                                <option value="">Select</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success">🔮 Predict</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
